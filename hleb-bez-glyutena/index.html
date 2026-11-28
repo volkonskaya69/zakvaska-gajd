@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta property="og:title" content="Блины на закваске — интерактивный рецепт">
-<meta property="og:description" content="Калькулятор, шаги, таймер и разбор ошибок. От @mamamotionsbread">
-<meta property="og:image" content="https://volkonskaya69.github.io/zakvaska-gajd/bliny/og.png">
+<meta property="og:title" content="Безглютеновый хлеб на закваске — интерактивный рецепт">
+<meta property="og:description" content="Круглый хлеб без глютена: гречка, рис, псиллиум. Калькулятор, шаги, таймеры, разбор ошибок. От @mamamotionsbread">
+<meta property="og:image" content="https://volkonskaya69.github.io/zakvaska-gajd/hleb-bez-glyutena/og.jpg">
 <meta property="og:type" content="website">
 <link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icon-512.png"><meta name="theme-color" content="#FBE7EE">
-<title>Блины на закваске</title>
+<title>Безглютеновый хлеб на закваске</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Manrope:wght@500;700;800&family=Unbounded:wght@800;900&display=swap" rel="stylesheet">
 <style>
@@ -80,16 +80,19 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .timer.ring{background:#FFE3EC}.timer.ring strong{color:var(--pink)}
 .pager2{display:flex;gap:8px;margin-top:10px}
 input[type=time]{font:800 18px Manrope;padding:10px 12px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink)}
+.photo{margin:16px auto 0;max-width:520px;border:3px solid var(--ink);border-radius:26px;box-shadow:6px 7px 0 var(--ink);overflow:hidden;background:#fff}.photo img{display:block;width:100%;height:auto}.photo figcaption{font:600 13px Manrope;color:var(--muted);padding:8px 12px;text-align:center}
 </style></head><body>
 <header><a class="brand" href="../" style="text-decoration:none;color:var(--muted)">← ВСЕ РЕЦЕПТЫ</a><div class="dots" id="dots"></div></header>
 <main class="deck" id="deck">
 
 <section class="ch" data-board="cover">
   <div class="board"><svg viewBox="0 0 400 260"></svg><button class="replay">↻ ещё раз</button></div>
-  <h2>Блины <em>на закваске</em></h2>
-  <p>Мои тонкие блины в дырочку на остатках закваски. Та закваска, которую обычно выбрасывают после кормления, здесь идёт в дело. Внутри: калькулятор на любое количество яиц, шаги, таймер отдыха теста и разбор, если блины не получаются.</p>
+  <h2>Хлеб <em>без глютена</em></h2>
+  <figure class="photo"><img src="hleb.jpg" alt="Разрезанный круглый безглютеновый хлеб на закваске" loading="lazy"><figcaption>Иллюстрация, создана ИИ</figcaption></figure>
+  <p>Круглый хлеб на безглютеновой закваске: хрустящая корка, влажный мякиш с дырочками. Без пшеницы и без дрожжей. Держит форму благодаря псиллиуму. Внутри калькулятор, шаги, таймеры расстойки и выпечки и разбор, если мякиш получился липким.</p>
   <div class="cards">
-    <div class="card pink"><h3>Почему получаются</h3><ul><li><b>Закваска</b> даёт лёгкую кислинку и пузырьки, отсюда кружево.</li><li><b>Тесто жидкое, как сливки</b>, поэтому блины тонкие.</li><li><b>20 минут отдыха</b>: мука набухает, блины не рвутся.</li></ul></div>
+    <div class="card pink"><h3>Три секрета</h3><ul><li><b>Опара</b>: закваска + рисовая мука бродят 6–18 часов, отсюда вкус и подъём.</li><li><b>Псиллиум</b> (оболочка семян подорожника) работает вместо клейковины: тесто можно формовать руками.</li><li><b>Долгая выпечка</b> и полное остывание: иначе мякиш липкий.</li></ul></div>
+    <div class="card warn"><h3>Если хлеб для человека с целиакией</h3><ul><li>Вся мука, крахмал и псиллиум — с маркировкой «без глютена».</li><li>Закваска только безглютеновая, отдельная банка и посуда.</li></ul></div>
   </div>
   <p class="hand">Ольга Мовчан, @mamamotionsbread</p>
 </section>
@@ -97,16 +100,21 @@ input[type=time]{font:800 18px Manrope;padding:10px 12px;border:2px solid var(--
 <section class="ch" data-board="calc">
   <div class="board"><svg viewBox="0 0 400 260"></svg><button class="replay">↻ ещё раз</button></div>
   <h2>Считаем <em>граммы</em></h2>
-  <label class="num">Сколько яиц <input type="number" id="eggs" min="1" max="12" value="3" inputmode="numeric"></label>
-  <p class="small">3 яйца — как в моём рецепте. Остальное пересчитается само.</p>
-  <div class="chips" id="sweet"><button class="chip on" data-v="sugar">Сахар</button><button class="chip" data-v="honey">Мёд</button></div>
-  <div class="chips" id="fat"><button class="chip on" data-v="ghee">Гхи (топлёное)</button><button class="chip" data-v="butter">Сливочное</button><button class="chip" data-v="oil">Растительное</button></div>
-  <table class="recipe" id="recipeT"><tbody></tbody></table>
-  <p class="small" id="calcNote"></p>
-  <div class="card"><h3>Что за закваска подойдёт</h3><ul>
-   <li>Та, что <b>осталась после кормления</b>, — «остатки», которые обычно выбрасывают. Можно прямо из холодильника.</li>
-   <li>Пшеничная или ржаная — обе подходят.</li>
-   <li>Мука для теста — обычная пшеничная белая, какая есть дома.</li>
+  <label class="num">Сколько буханок <input type="number" id="loaves" min="1" max="3" value="1" inputmode="numeric"></label>
+  <p class="small">Одна буханка ≈ 1,2 кг теста, круглая, для чугунной кастрюли 4–5 л.</p>
+  <div class="chips" id="psy"><button class="chip on" data-v="husk">Псиллиум: шелуха</button><button class="chip" data-v="powder">Псиллиум: порошок</button></div>
+  <h3>1. Опара (накануне вечером)</h3>
+  <table class="recipe" id="t1"><tbody></tbody></table>
+  <h3>2. Гель (утром)</h3>
+  <table class="recipe" id="t2"><tbody></tbody></table>
+  <h3>3. Мука</h3>
+  <table class="recipe" id="t3"><tbody></tbody></table>
+  <div class="card" style="margin-top:12px"><h3>Какую муку купить</h3><ul>
+   <li><b>Рисовая</b> — из бурого риса, самого тонкого помола. Крупная мука = липкий мякиш.</li>
+   <li><b>Гречневая</b> — светлая или из зелёной гречки (не жареной): вкус мягче.</li>
+   <li><b>Крахмал картофельный</b> — именно крахмал, не картофельная мука.</li>
+   <li><b>Тапиоковый крахмал</b> — нет его? Замените кукурузным или тем же картофельным.</li>
+   <li><b>Псиллиум</b> — в аптеке или в отделе здорового питания. Шелуху и порошок нельзя менять 1:1, калькулятор учтёт.</li>
   </ul></div>
 </section>
 
@@ -118,39 +126,41 @@ input[type=time]{font:800 18px Manrope;padding:10px 12px;border:2px solid var(--
   <div class="pager2"><button class="chip" id="stPrev">← шаг</button><button class="chip" id="stNext">шаг →</button></div>
 </section>
 
-<section class="ch" data-board="rest">
+<section class="ch" data-board="timer">
   <div class="board"><svg viewBox="0 0 400 260"></svg><button class="replay">↻ ещё раз</button></div>
-  <h2>Тесто <em>отдыхает</em></h2>
-  <p>Нажмите «Старт», как только добавили масло. Через 20 минут можно жарить.</p>
-  <div class="timer"><strong id="tLeft">20:00</strong><span id="tLabel">тесто отдыхает</span></div>
+  <h2>Таймеры</h2>
+  <p>Выберите этап и нажмите «Старт». Время ориентировочное: смотрите на признаки.</p>
+  <div class="chips" id="stages"></div>
+  <div class="timer"><strong id="tLeft">3:00:00</strong><span id="tLabel">расстойка</span></div>
   <div class="chips"><button class="chip on" id="tStart">▶ Старт</button><button class="chip" id="tReset">↺ Сброс</button></div>
+  <p class="small" id="tHint"></p>
   <p class="small">Таймер работает, пока страница открыта. Если закрыли страницу, при возвращении отсчёт продолжится.</p>
 </section>
 
 <section class="ch" data-board="fix">
   <div class="board"><svg viewBox="0 0 400 260"></svg><button class="replay">↻ ещё раз</button></div>
-  <h2>Что-то <em>не так?</em></h2>
-  <p>Выберите, что случилось с блином:</p>
+  <h2>Разбор <em>хлеба</em></h2>
+  <p>Разрежьте полностью остывший хлеб и выберите, что не так:</p>
   <div class="chips" id="fixChips"></div>
   <div class="out" id="fixOut"><span class="small">Нажмите на вариант выше.</span></div>
-  <p class="small" style="margin-top:10px">Не нашли свою проблему? Пришлите фото блина в комментарии под постом в Telegram, разберу.</p>
+  <p class="small" style="margin-top:10px">Не нашли свою проблему? Пришлите фото среза в комментарии под постом в Telegram, разберу.</p>
 </section>
 
 <section class="ch" data-board="end">
   <div class="board"><svg viewBox="0 0 400 260"></svg><button class="replay">↻ ещё раз</button></div>
   <h2>Шпар<em>галка</em></h2>
   <table><tbody>
-    <tr><td>Яйца</td><td>3 шт.</td></tr>
-    <tr><td>Сахар или мёд</td><td>30 г</td></tr>
-    <tr><td>Соль</td><td>щепотка</td></tr>
-    <tr><td>Закваска</td><td>50 г, остатки после кормления</td></tr>
-    <tr><td>Молоко</td><td>475 г</td></tr>
-    <tr><td>Мука</td><td>175 г, обычная пшеничная</td></tr>
-    <tr><td>Масло</td><td>30 г, лучше гхи</td></tr>
-    <tr><td>Отдых</td><td>20 минут</td></tr>
-    <tr><td>Жарить</td><td>на горячей сковороде с двух сторон до золотого кружева</td></tr>
+    <tr><td>Опара</td><td>150 г закваски + 100 г воды + 80 г рисовой муки, 6–18 ч</td></tr>
+    <tr><td>Гель</td><td>20 г шелухи псиллиума (или 16 г порошка) + 20 г мёда + 300 г воды</td></tr>
+    <tr><td>Мука</td><td>80 г рисовой, 80 г гречневой, 80 г картофельного крахмала, 60 г тапиокового</td></tr>
+    <tr><td>Соль</td><td>12 г</td></tr>
+    <tr><td>Расстойка</td><td>3–4 ч в тепле, до мягкости и пышности</td></tr>
+    <tr><td>Духовка</td><td>220 °C с чугунной кастрюлей, разогрев 1 ч</td></tr>
+    <tr><td>Выпечка</td><td>45 мин под крышкой + 25–40 мин без крышки, внутри 98–99 °C</td></tr>
+    <tr><td>Резать</td><td>когда полностью остынет, через 3–4 часа</td></tr>
   </tbody></table>
-  <p class="hand" style="margin-top:14px">Пожарили? Покажите стопку в комментариях!</p>
+  <p class="small" style="margin-top:10px">Рецепт собран по проверенной схеме безглютенового хлеба на опаре с псиллиумом и адаптирован под гречневую закваску и муку, которую легко купить. Мука разных марок пьёт воду по-разному: первую буханку пеките внимательно и записывайте, что поменяли.</p>
+  <p class="hand" style="margin-top:14px">Испекли? Покажите срез в комментариях!</p>
 </section>
 </main>
 <nav class="pager"><button id="prev">← Назад</button><button id="next" class="next">Дальше →</button></nav>
@@ -219,23 +229,23 @@ const bub=(cx,cy,r)=>`M${cx-r},${cy} a${r},${r} 0 1,0 ${2*r},0 a${r},${r} 0 1,0 
 const arrowUp=(x,y,h)=>[`M${x},${y} V${y-h}`,`M${x-9},${y-h+11} L${x},${y-h} L${x+9},${y-h+11}`];
 
 const boards={},hooks={};
-const stackD=(cx,cy,w,n)=>{const a=[];for(let i=0;i<n;i++){const y=cy-i*13;a.push(`M${cx-w/2},${y} a${w/2},${w*.16} 0 1,0 ${w},0 a${w/2},${w*.16} 0 1,0 ${-w},0`)}return a};
-const laceD=(cx,cy,w)=>{const a=[];const pts=[[-.28,-.02,7],[-.12,.05,5],[.05,-.04,8],[.2,.04,6],[.32,-.02,5],[-.2,.08,4],[.12,.1,4],[-.02,.12,3]];pts.forEach(([x,y,r])=>a.push(bub(cx+x*w,cy+y*w*.4,r)));return a};
-const panD=(cx,cy,w)=>[`M${cx-w/2},${cy} a${w/2},${w*.22} 0 1,0 ${w},0 a${w/2},${w*.22} 0 1,0 ${-w},0`,`M${cx+w/2-4},${cy+4} L${cx+w/2+90},${cy+30}`];
+const loafD=(cx,cy,w,h)=>[`M${cx-w/2},${cy+h/2} Q${cx-w/2},${cy-h/2} ${cx},${cy-h/2} Q${cx+w/2},${cy-h/2} ${cx+w/2},${cy+h/2} Z`];
+const holes=(list)=>list.map(([x,y,rx,ry])=>`M${x-rx},${y} a${rx},${ry} 0 1,0 ${2*rx},0 a${rx},${ry} 0 1,0 ${-2*rx},0`);
+const GF=[[160,160,7,5],[195,148,5,4],[230,165,8,5],[250,150,4,3],[180,185,5,4],[215,190,6,4],[245,184,4,3],[205,165,4,3],[150,182,4,3],[265,170,5,4]];
+const potD=(x,y,w,h)=>[`M${x},${y} H${x+w} V${y+h-14} Q${x+w},${y+h} ${x+w-14},${y+h} H${x+14} Q${x},${y+h} ${x},${y+h-14}Z`,`M${x-10},${y} H${x+w+10}`,`M${x+w/2-16},${y-10} H${x+w/2+16}`];
 const build={
-  cover(B){D(B,stackD(200,205,230,6),DARK,3,'#FFE7B8',1.4);D(B,laceD(200,140,230),PINK,2.5,'#FBDCE7',.9);
-    W(B,200,58,34,PINK,'блины на закваске','middle')},
-  calc(B){W(B,30,52,24,DARK,'по рецепту:');hooks.cRow=[W(B,30,86,25,PINK,'яйца 3 шт'),W(B,30,116,25,DARK,'сахар 30 г'),W(B,30,146,25,PINK,'закваска 50 г'),W(B,30,176,25,DARK,'молоко 475 г'),W(B,30,206,25,DARK,'мука 175 г'),W(B,30,236,25,DARK,'масло 30 г')]},
-  steps(B){hooks.sN=W(B,40,90,64,PINK,'1');hooks.sT=W(B,40,160,34,DARK,'яйца с сахаром');D(B,['M40,190 q80,16 160,0 t160,0'],PINK,3)},
-  rest(B){D(B,[bub(100,140,60),'M100,140 V100','M100,140 H132'],DARK,3.5,'none',.9);hooks.rT=W(B,190,130,44,PINK,'20 минут');hooks.rS=W(B,190,175,24,DARK,'мука набухает')},
-  fix(B){D(B,panD(170,150,220),DARK,3.5,'#fff',.9);hooks.fixG=el('g',{},B.layer);W(B,200,48,28,PINK,'что с блином?','middle')},
-  end(B){W(B,200,95,38,PINK,'приятного','middle');W(B,200,145,38,DARK,'аппетита!','middle');
+  cover(B){D(B,loafD(200,165,220,140),DARK,3,'#F3D9B8',1);D(B,['M150,128 q50,-30 100,-6'],PINK,3);D(B,holes(GF),PINK,2.5,'#FBDCE7',1);W(B,200,58,34,PINK,'хлеб без глютена','middle')},
+  calc(B){W(B,30,52,24,DARK,'на 1 буханку:');hooks.cRow=[W(B,30,88,25,PINK,'закваска 150 г'),W(B,30,120,25,DARK,'вода 400 г'),W(B,30,152,25,DARK,'рис 160 · гречка 80'),W(B,30,184,25,DARK,'крахмалы 140 г'),W(B,30,216,25,PINK,'псиллиум 20 г'),W(B,30,248,25,DARK,'соль 12 г')]},
+  steps(B){hooks.sN=W(B,40,90,64,PINK,'1');hooks.sT=W(B,40,160,34,DARK,'опара');D(B,['M40,190 q80,16 160,0 t160,0'],PINK,3)},
+  timer(B){D(B,potD(80,110,150,110),DARK,3.5,'none',1);D(B,['M110,92 q8,-12 0,-24','M155,92 q8,-12 0,-24','M200,92 q8,-12 0,-24'],PINK,3,'none',.6);hooks.tT=W(B,250,150,40,PINK,'3 часа');hooks.tS=W(B,250,195,24,DARK,'расстойка')},
+  fix(B){D(B,loafD(200,160,240,150),DARK,3,'#F3D9B8',.8);W(B,200,48,28,PINK,'какой у вас мякиш?','middle')},
+  end(B){W(B,200,95,38,PINK,'пеките','middle');W(B,200,145,38,DARK,'с удовольствием!','middle');
     D(B,['M200,232 C170,205 150,190 160,174 C168,160 190,162 200,178 C210,162 232,160 240,174 C250,190 230,205 200,232Z'],PINK,3,'#FFD3E1',.8)}
 };
 const chs=[...document.querySelectorAll('.ch')];
 chs.forEach(ch=>{const svg=ch.querySelector('svg'),B=Board(svg),k=ch.dataset.board;build[k](B);boards[k]=B;
   ch.querySelector('.replay').addEventListener('click',()=>play(B,0))});
-const ls={get(k,d){try{const v=localStorage.getItem('bl-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('bl-'+k,JSON.stringify(v))}catch(e){}}};
+const ls={get(k,d){try{const v=localStorage.getItem('hbg-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('hbg-'+k,JSON.stringify(v))}catch(e){}}};
 
 /* ---------- navigation ---------- */
 const deck=document.getElementById('deck'),dots=document.getElementById('dots'),prev=document.getElementById('prev'),next=document.getElementById('next');
@@ -251,40 +261,35 @@ chs.forEach(c=>io2.observe(c));
 prev.addEventListener('click',()=>go(curI-1));next.addEventListener('click',()=>go(curI===chs.length-1?0:curI+1));
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(curI+1);if(e.key==='ArrowLeft')go(curI-1)});
 
-/* ---------- re-write a handwritten item ---------- */
-function rewrite(B,it,text){it.tx.textContent=text;const i=B.items.indexOf(it);it.m();cancelAnimationFrame(B.raf);
-  const sub=B.items.slice(i,i+1);sub.forEach(x=>x.apply(0));const tmp={...B,items:sub};tmp.cur=B.cur;play(tmp,0);B.raf=tmp.raf}
-function rewriteMany(B,its,texts){its.forEach((it,j)=>{it.tx.textContent=texts[j];it.m();it.apply(0)});const tmp={...B,items:its};tmp.cur=B.cur;play(tmp,0);B.raf=tmp.raf}
-
-/* ---------- re-write a handwritten item ---------- */
 function rewriteMany(B,its,texts){its.forEach((it,j)=>{it.tx.textContent=texts[j];it.m();it.apply(0)});const tmp={...B,items:its};tmp.cur=B.cur;play(tmp,0);B.raf=tmp.raf}
 const $=id=>document.getElementById(id),R=x=>Math.round(x);
+const rows=(id,a)=>$(id).tBodies[0].innerHTML=a.map(r=>`<tr><td>${r[0]}</td><td class="g">${r[1]}</td></tr>`).join('');
 
 /* ---------- calculator ---------- */
-let C=ls.get('calc',{e:3,sw:'sugar',fat:'ghee'});$('eggs').value=C.e;
-const pick=(id,v)=>[...$(id).children].forEach(b=>b.classList.toggle('on',b.dataset.v===v));pick('sweet',C.sw);pick('fat',C.fat);
-const FAT={ghee:'Масло гхи (топлёное)',butter:'Масло сливочное, растопить',oil:'Масло растительное'};
-function calc(anim){const e=clamp(Math.round(+$('eggs').value||3),1,12),k=e/3;C.e=e;ls.set('calc',C);
-  const v={sw:R(30*k),st:R(50*k),m:R(475*k),f:R(175*k),b:R(30*k)};
-  const sweet=C.sw==='honey'?'Мёд':'Сахар';
-  $('recipeT').tBodies[0].innerHTML=[['Яйца',e+' шт.'],[sweet,v.sw+' г'],['Соль',e<=3?'щепотка':'щепотка побольше'],['Закваска (остатки)',v.st+' г'],['Молоко',v.m+' г'],['Мука пшеничная',v.f+' г'],[FAT[C.fat],v.b+' г']].map(r=>`<tr><td>${r[0]}</td><td class="g">${r[1]}</td></tr>`).join('');
-  $('calcNote').textContent=`Молоко удобно взвешивать прямо в миске на весах: ${v.m} г молока ≈ ${R(v.m/1.03)} мл.`;
-  const tx=[`яйца ${e} шт`,`${sweet.toLowerCase()} ${v.sw} г`,`закваска ${v.st} г`,`молоко ${v.m} г`,`мука ${v.f} г`,`масло ${v.b} г`];
-  if(anim)rewriteMany(boards.calc,hooks.cRow,tx);else hooks.cRow.forEach((it,j)=>it.tx.textContent=tx[j])}
-let ct;$('eggs').addEventListener('input',()=>{calc(false);clearTimeout(ct);ct=setTimeout(()=>calc(true),450)});
-$('sweet').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;C.sw=b.dataset.v;pick('sweet',C.sw);calc(true)});
-$('fat').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;C.fat=b.dataset.v;pick('fat',C.fat);calc(false)});
+let C=ls.get('calc',{n:1,psy:'husk'});$('loaves').value=C.n;
+const pick=(id,v)=>[...$(id).children].forEach(b=>b.classList.toggle('on',b.dataset.v===v));pick('psy',C.psy);
+function calc(anim){const n=clamp(Math.round(+$('loaves').value||1),1,3);C.n=n;ls.set('calc',C);const g=x=>R(x*n)+' г';
+  rows('t1',[['Безглютеновая закваска на пике',g(150)],['Вода тёплая',g(100)],['Мука рисовая',g(80)]]);
+  rows('t2',[[C.psy==='husk'?'Псиллиум, шелуха':'Псиллиум, порошок',g(C.psy==='husk'?20:16)],['Мёд или сахар',g(20)],['Вода тёплая',g(300)]]);
+  rows('t3',[['Мука рисовая',g(80)],['Мука гречневая светлая',g(80)],['Крахмал картофельный',g(80)],['Крахмал тапиоковый',g(60)],['Соль',g(12)]]);
+  const tx=[`закваска ${R(150*n)} г`,`вода ${R(400*n)} г`,`рис ${R(160*n)} · гречка ${R(80*n)}`,`крахмалы ${R(140*n)} г`,`псиллиум ${R((C.psy==='husk'?20:16)*n)} г`,`соль ${R(12*n)} г`];
+  rewriteMany0(boards.calc.items[0],n);if(anim)rewriteMany(boards.calc,hooks.cRow,tx);else hooks.cRow.forEach((it,j)=>it.tx.textContent=tx[j])}
+function rewriteMany0(it,n){it.tx.textContent=n===1?'на 1 буханку:':`на ${n} буханки:`}
+let ct;$('loaves').addEventListener('input',()=>{calc(false);clearTimeout(ct);ct=setTimeout(()=>calc(true),450)});
+$('psy').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;C.psy=b.dataset.v;pick('psy',C.psy);calc(true)});
 calc(false);
 
 /* ---------- steps ---------- */
-const ST=[['Яйца с сахаром','В миске размешайте венчиком яйца, сахар или мёд и щепотку соли до однородности. Взбивать до пены не нужно.'],
- ['Закваска','Добавьте закваску — ту, что осталась после кормления, можно прямо из холодильника. Размешайте, чтобы не осталось комочков.'],
- ['Молоко','Влейте молоко и перемешайте.'],
- ['Мука','Всыпьте муку и размешайте венчиком до гладкости. Тесто получится жидкое, как сливки. Если остались комочки, процедите через сито.'],
- ['Масло','Добавьте масло: гхи, растопленное сливочное или растительное. Лучше всего — гхи, с ним блины ароматные и не пригорают. Перемешайте.'],
- ['Отдых 20 минут','Оставьте тесто на 20 минут. За это время мука набухнет, и блины будут тянуться, а не рваться. Таймер — на следующей вкладке.'],
- ['Сковорода горячая','Хорошо разогрейте сковороду. Перед первым блином смажьте её тонким слоем масла. Перемешайте тесто: мука оседает на дно.'],
- ['Жарим','Налейте половник теста и сразу покрутите сковороду, чтобы оно растеклось тонким слоем. Когда края подрумянятся и подсохнут, переверните. Жарьте с двух сторон до золотого кружева.']];
+const ST=[['Опара','Вечером накормите закваску или возьмите её на пике. Смешайте закваску, 100 г тёплой воды и 80 г рисовой муки. Накройте и оставьте в тепле на 6–18 часов. Опара готова, когда выросла почти вдвое и вся в пузырях. Не выросла — ждите, дальше без неё не идём.'],
+ ['Гель из псиллиума','Утром смешайте псиллиум, мёд и 300 г тёплой воды. Порошок подсыпайте в воду понемногу, всё время мешая, чтобы не было комков. Через 3–5 минут получится плотный гель.'],
+ ['Сухая смесь','В большой миске перемешайте рисовую и гречневую муку, оба крахмала и соль.'],
+ ['Замес','Вмешайте гель в опару, выложите в сухую смесь и вымешайте руками или крюком 3–5 минут. Тесто липкое, плотное, как пластилин, без сухой муки.'],
+ ['Формовка','Выложите на стол, слегка присыпанный рисовой мукой. Мягко соберите в гладкий шар, подворачивая края вниз. Не растягивайте и не мните долго — растягивать тут нечего.'],
+ ['Расстойка','Корзину или миску с полотенцем присыпьте рисовой мукой, положите тесто гладкой стороной вниз. Накройте. 3–4 часа в тепле (24–27 °C), в холодной кухне до 6–8 часов. Готово, когда тесто пышное, мягкое, а ямка от пальца выравнивается медленно.'],
+ ['Разогрев','За час до конца расстойки поставьте пустую чугунную кастрюлю с крышкой в духовку и разогрейте до 220 °C.'],
+ ['Надрез','Переверните тесто на пергамент. Сделайте один глубокий надрез, не меньше 1 см, иначе хлеб треснет где попало.'],
+ ['Выпечка','За пергамент опустите тесто в горячую кастрюлю, накройте крышкой. 45 минут под крышкой, затем снимите крышку и пеките ещё 25–40 минут до тёмно-золотой корки. Внутри должно быть 98–99 °C, если есть термометр.'],
+ ['Остывание','Остудите на решётке полностью, 3–4 часа. Безглютеновый мякиш «доходит» при остывании: если разрезать тёплым, он будет липким. Хранить в льняном мешочке 2–3 дня, ломтики отлично замораживаются.']];
 let si=ls.get('step',0);const sc=$('stepChips');sc.innerHTML=ST.map((s,i)=>`<button class="chip" data-i="${i}">${i+1}</button>`).join('');
 function step(i,anim){si=clamp(i,0,ST.length-1);ls.set('step',si);[...sc.children].forEach((c,j)=>c.classList.toggle('on',j===si));
   $('stepOut').innerHTML=`<span class="tag feed">Шаг ${si+1} из ${ST.length}</span><h3 style="margin-top:0">${ST[si][0]}</h3><p style="margin:0">${ST[si][1]}</p>`;
@@ -293,24 +298,27 @@ sc.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)step(+b.d
 $('stPrev').addEventListener('click',()=>step(si-1,true));$('stNext').addEventListener('click',()=>step(si+1,true));
 step(si,false);hooks.sT.tx.textContent=ST[si][0].toLowerCase();hooks.sN.tx.textContent=String(si+1);
 
-/* ---------- rest timer ---------- */
-const REST=20*60e3;let T=ls.get('timer',null);
-function tick(){const tm=document.querySelector('.timer');if(!T){$('tLeft').textContent='20:00';$('tLabel').textContent='тесто отдыхает';tm.classList.remove('ring');return}
-  const left=T+REST-Date.now();
-  if(left<=0){$('tLeft').textContent='Пора!';$('tLabel').textContent='грейте сковороду и жарьте';tm.classList.add('ring')}
-  else{const s=Math.ceil(left/1000);$('tLeft').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');$('tLabel').textContent='тесто отдыхает';tm.classList.remove('ring')}}
-$('tStart').addEventListener('click',()=>{T=Date.now();ls.set('timer',T);tick();rewriteMany(boards.rest,[hooks.rS],['отдыхаем…'])});
-$('tReset').addEventListener('click',()=>{T=null;ls.set('timer',null);tick()});
+/* ---------- stage timers ---------- */
+const SG=[['Расстойка',180,'3 часа','Проверяйте с 3-го часа: тесто пышное, ямка выравнивается медленно.'],['Под крышкой',45,'45 минут','Крышку не открывайте.'],['Без крышки',30,'30 минут','Корка тёмно-золотая, снизу звук глухой и пустой. Бледно — ещё 5–10 минут.'],['Остывание',210,'3,5 часа','Не режьте раньше: мякиш доходит при остывании.']];
+let T=ls.get('timer',{s:0,start:null});const sgc=$('stages');sgc.innerHTML=SG.map((g,i)=>`<button class="chip" data-i="${i}">${g[0]}</button>`).join('');
+const fmtT=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(x).padStart(2,'0')};
+function tick(){const g=SG[T.s],tm=document.querySelector('.timer');[...sgc.children].forEach((c,j)=>c.classList.toggle('on',j===T.s));$('tHint').textContent=g[3];
+  if(!T.start){$('tLeft').textContent=fmtT(g[1]*60e3);$('tLabel').textContent=g[0].toLowerCase();tm.classList.remove('ring');return}
+  const left=T.start+g[1]*60e3-Date.now();if(left<=0){$('tLeft').textContent='Пора!';$('tLabel').textContent=g[0].toLowerCase()+' — проверьте';tm.classList.add('ring')}
+  else{$('tLeft').textContent=fmtT(left);$('tLabel').textContent=g[0].toLowerCase();tm.classList.remove('ring')}}
+sgc.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;T={s:+b.dataset.i,start:null};ls.set('timer',T);tick();rewriteMany(boards.timer,[hooks.tT,hooks.tS],[SG[T.s][2],SG[T.s][0].toLowerCase()])});
+$('tStart').addEventListener('click',()=>{T.start=Date.now();ls.set('timer',T);tick()});
+$('tReset').addEventListener('click',()=>{T.start=null;ls.set('timer',T);tick()});
 tick();setInterval(tick,1000);
 
 /* ---------- troubleshooting ---------- */
-const FX=[['Рвётся при перевороте','feed','Тесто','Дайте тесту отдохнуть все 20 минут, не меньше. Переворачивайте, когда края подсохли и подрумянились. Если всё равно рвётся — добавьте 1 ложку муки.'],
- ['Толстый, как оладья','feed','Тесто густое','Добавьте немного молока, по 1–2 ложки, пока тесто не станет как жидкие сливки. Сразу крутите сковороду, пока тесто не схватилось.'],
- ['Прилипает к сковороде','bad','Сковорода','Сковорода недостаточно горячая или не смазана перед первым блином. Прогрейте сильнее и смажьте тонким слоем масла. Первый блин часто «комом» — это нормально.'],
- ['Нет дырочек','feed','Жар','Дырочки дают горячая сковорода и пузырьки от закваски. Разогрейте сковороду сильнее и не убирайте тесто в холод перед жаркой.'],
- ['Бледный','feed','Жар','Сковорода холодная. Прибавьте огонь. Сахар или мёд в тесте тоже дают румяный цвет.'],
- ['Подгорает','bad','Жар','Огонь слишком сильный, особенно с мёдом: он быстрее темнеет. Убавьте огонь чуть ниже среднего.'],
- ['Получилось!','ok','Отлично','Золотое кружево 🎉 Покажите стопку в комментариях под постом в Telegram.']];
+const FX=[['Липкий, сырой мякиш','feed','Недопёк или рано разрезали','Самая частая проблема. Пеките дольше, до 98–99 °C внутри; если низ темнеет — уменьшите до 200 °C и продлите. Дайте остыть полностью. Можно остудить 1 час в выключенной духовке с приоткрытой дверцей. В следующий раз уменьшите воду в геле на 10–20 г.'],
+ ['Плотный, почти без дырочек','feed','Недоброд','Закваска или опара были не на пике, или в кухне холодно. Опара должна вырасти почти вдвое, расстойка — до пышности, в тепле 24–27 °C.'],
+ ['Большая дыра сверху, низ плотный','bad','Перебродило','Расстойка ушла слишком далеко. В следующий раз проверяйте тесто раньше, с 3-го часа, и пеките, когда ямка ещё медленно выравнивается.'],
+ ['Треснул сбоку','feed','Надрез','Надрез был мелкий. Режьте смелее, на 1 см и глубже, одним движением.'],
+ ['Расплылся, плоский','feed','Тесто жидкое','Мука разных марок пьёт воду по-разному. Уменьшите воду в геле на 20 г или добавьте 10–20 г рисовой муки. Проверьте, что взяли нужное количество псиллиума.'],
+ ['Сильно кислый','feed','Вкус','Опара стояла слишком долго. Сократите её до 6–8 часов.'],
+ ['Получилось!','ok','Отлично','Хрустящая корка и влажный мякиш с дырочками 🎉 Покажите срез в комментариях.']];
 const fc=$('fixChips');fc.innerHTML=FX.map((c,i)=>`<button class="chip" data-i="${i}">${c[0]}</button>`).join('');
 fc.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const i=+b.dataset.i,c=FX[i];[...fc.children].forEach((x,j)=>x.classList.toggle('on',j===i));
   $('fixOut').innerHTML=`<span class="tag ${c[1]}">${c[2]}</span><p style="margin:0">${c[3]}</p>`});

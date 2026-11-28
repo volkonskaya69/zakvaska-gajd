@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta property="og:title" content="Рецепты MamaMotions — интерактивные рецепты на закваске">
-<meta property="og:description" content="Гайды и рецепты с калькуляторами и таймерами. От @mamamotionsbread">
+<meta property="og:title" content="Без глютена на закваске — гайд и рецепты MamaMotions">
+<meta property="og:description" content="Безглютеновая закваска, хлеб и блины: калькуляторы, таймеры, разбор ошибок. От @mamamotionsbread">
 <meta property="og:image" content="https://volkonskaya69.github.io/zakvaska-gajd/og-home.png">
 <meta property="og:type" content="website">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-512.png"><meta name="theme-color" content="#FBE7EE">
-<title>Рецепты MamaMotions</title>
+<title>Без глютена на закваске — MamaMotions</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Manrope:wght@500;700;800&family=Unbounded:wght@800;900&display=swap" rel="stylesheet">
 <style>
@@ -38,17 +38,20 @@ h1 em{font-style:normal;color:var(--pink)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 </style></head><body><main>
 <span class="brand">MAMAMOTIONS · @mamamotionsbread</span>
-<h1>Мои рецепты <em>на закваске</em></h1>
-<p class="lead">Интерактивные гайды и рецепты: с калькуляторами, таймерами и подсказками. Выбирайте и пеките вместе со мной.</p>
+<h1>Без глютена <em>на закваске</em></h1>
+<p class="lead">Всё здесь — без глютена: закваска, хлеб и рецепты на её остатках. С калькуляторами, таймерами и подсказками. Выбирайте и пеките вместе со мной.</p>
 <p class="hand">Ольга Мовчан</p>
-<div class="chips" id="f"><button class="chip on" data-c="all">Все</button><button class="chip" data-c="zakvaska">Закваска</button><button class="chip" data-c="ostatki">На остатках закваски</button><button class="chip" data-c="bg">Без глютена</button></div>
+<div class="chips" id="f"><button class="chip on" data-c="all">Все</button><button class="chip" data-c="zakvaska">Закваска</button><button class="chip" data-c="hleb">Хлеб</button><button class="chip" data-c="ostatki">На остатках закваски</button></div>
 <div class="grid" id="g">
- <a class="card" href="bezglyutenovaya/" data-c="zakvaska bg">
+ <a class="card" href="bezglyutenovaya/" data-c="zakvaska">
   <svg viewBox="0 0 300 150"><g fill="none" stroke="#2A1A20" stroke-width="3" stroke-linejoin="round"><path d="M112,48 H188 Q198,48 198,58 V128 Q198,138 188,138 H112 Q102,138 102,128 V58 Q102,48 112,48Z" fill="#fff"/><rect x="114" y="30" width="72" height="18" rx="4"/></g><path d="M105,95 H195 V128 Q195,135 188,135 H112 Q105,135 105,128Z" fill="#FBDCE7"/><g fill="none" stroke="#E4447C" stroke-width="2.5"><circle cx="135" cy="112" r="6"/><circle cx="160" cy="104" r="4"/><circle cx="170" cy="120" r="5"/></g></svg>
   <div class="b"><span class="tag p">гайд</span><span class="tag">без глютена</span><h2>Безглютеновая закваска</h2><p>План по дням, калькулятор кормления, «а это нормально?». Есть PDF.</p></div></a>
- <a class="card" href="bliny/" data-c="ostatki">
+ <a class="card" href="hleb-bez-glyutena/" data-c="hleb">
+  <img src="hleb-bez-glyutena/hleb.jpg" alt="Безглютеновый хлеб на закваске в разрезе" style="display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-bottom:3px solid var(--ink)" loading="lazy">
+  <div class="b"><span class="tag p">рецепт</span><span class="tag">хлеб</span><h2>Хлеб без глютена</h2><p>Круглый хлеб на гречневой закваске с псиллиумом. Калькулятор, таймеры, разбор мякиша.</p></div></a>
+ <a class="card" href="bliny-bez-glyutena/" data-c="ostatki">
   <svg viewBox="0 0 300 150"><g fill="#FFE7B8" stroke="#2A1A20" stroke-width="3"><ellipse cx="150" cy="122" rx="95" ry="18"/><ellipse cx="150" cy="110" rx="95" ry="18"/><ellipse cx="150" cy="98" rx="95" ry="18"/><ellipse cx="150" cy="86" rx="95" ry="18"/></g><g fill="#FBDCE7" stroke="#E4447C" stroke-width="2.5"><circle cx="115" cy="84" r="5"/><circle cx="145" cy="88" r="4"/><circle cx="170" cy="80" r="6"/><circle cx="195" cy="88" r="4"/></g><g fill="none" stroke="#EE8FB0" stroke-width="3" stroke-linecap="round"><path d="M125,58 q10,-10 0,-20 q-10,-10 0,-20"/><path d="M150,58 q10,-10 0,-20 q-10,-10 0,-20"/><path d="M175,58 q10,-10 0,-20 q-10,-10 0,-20"/></g></svg>
-  <div class="b"><span class="tag p">рецепт</span><span class="tag">остатки закваски</span><h2>Блины на закваске</h2><p>Калькулятор по яйцам, 8 шагов, таймер, «что не так с блином».</p></div></a>
+  <div class="b"><span class="tag p">рецепт</span><span class="tag">остатки закваски</span><h2>Блины без глютена</h2><p>Рисовая и гречневая мука, калькулятор по яйцам, таймер, «что не так с блином».</p></div></a>
 </div>
 <div class="foot">
  <div class="box"><b>Бесплатный курс «Мой первый хлеб»</b> — закваска с нуля и первый хлеб, в моём Telegram-канале.<br><a class="cta" href="https://t.me/mamamotionsbread">Открыть канал</a></div>
