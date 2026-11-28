@@ -1,363 +1,63 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Интерактивный гайд Ольги Мовчан: как вывести безглютеновую закваску, план по дням, калькулятор кормления и «а это нормально?».">
-<meta property="og:title" content="Безглютеновая закваска — интерактивный гайд">
-<meta property="og:description" content="План по дням, калькулятор кормления и ответы на «а это нормально?». От @mamamotionsbread">
-<meta property="og:image" content="https://volkonskaya69.github.io/zakvaska-gajd/og.png">
+<meta property="og:title" content="Рецепты MamaMotions — интерактивные рецепты на закваске">
+<meta property="og:description" content="Гайды и рецепты с калькуляторами и таймерами. От @mamamotionsbread">
+<meta property="og:image" content="https://volkonskaya69.github.io/zakvaska-gajd/og-home.png">
 <meta property="og:type" content="website">
-<title>Безглютеновая закваска</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-512.png"><meta name="theme-color" content="#FBE7EE">
+<title>Рецепты MamaMotions</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Manrope:wght@500;700;800&family=Unbounded:wght@800;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: тёплая, игривая, как её рилсы — подруга-пекарь объясняет на пальцах
-   IDEA: книжка-раскладушка из её мультиков: каждая глава — доска, на которой розовая рука рисует маркером
-   PICTURE: SVG-доска сверху каждой главы; рука с маркером дорисовывает банки, муку, цифры в реальном времени
-   COLOUR and TYPE: розовый градиент #FAE1EA, чернила #2A1A20, акцент #E4447C; Unbounded заголовки, Manrope текст, Caveat рукопись
-   LAYOUT: горизонтальная лента глав со snap, точки-прогресс и стрелки; на телефоне одна колонка доска → текст → виджет */
-:root{color-scheme:light;--bg:#FBE7EE;--bg2:#F7D2DF;--ink:#2A1A20;--pink:#E4447C;--lp:#F4A9C4;--card:#fff;--muted:#7A5A66}
+:root{color-scheme:light;--bg:#FBE7EE;--bg2:#F7D2DF;--ink:#2A1A20;--pink:#E4447C;--muted:#7A5A66}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:radial-gradient(90% 60% at 50% 30%,#FDF1F5 0%,var(--bg) 55%,var(--bg2) 100%) fixed;color:var(--ink);font:500 16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(4vw,14px) 6px;max-width:980px;margin:0 auto}
+body{margin:0;min-height:100vh;background:radial-gradient(90% 60% at 50% 20%,#FDF1F5 0%,var(--bg) 55%,var(--bg2) 100%) fixed;color:var(--ink);font:500 16px/1.5 Manrope,system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:22px max(4vw,16px) 60px}
 .brand{font:800 12px/1 Manrope;letter-spacing:.06em;color:var(--muted)}
-.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.dots button{width:10px;height:10px;padding:0;border-radius:50%;border:2px solid var(--ink);background:transparent;cursor:pointer}
-.dots button.on{background:var(--pink);border-color:var(--pink)}
-.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;max-width:980px;margin:0 auto}
-.deck::-webkit-scrollbar{display:none}
-.ch{flex:0 0 100%;scroll-snap-align:start;padding:6px max(4vw,14px) 110px}
-.board{position:relative;background:#fff;border:3px solid var(--ink);border-radius:26px;box-shadow:6px 7px 0 var(--ink);overflow:hidden}
-.board svg{display:block;width:100%;height:auto}
-.replay{position:absolute;right:10px;top:10px;border:2px solid var(--ink);background:#fff;border-radius:999px;font:800 13px Manrope;padding:6px 12px;cursor:pointer}
-h2{font:900 clamp(26px,6.4vw,40px)/1.05 Unbounded,sans-serif;text-transform:uppercase;margin:22px 0 10px;text-wrap:balance}
-h2 em{font-style:normal;color:var(--pink)}
-h3{font:800 18px/1.2 Manrope;margin:18px 0 8px}
-p{margin:0 0 10px;max-width:68ch}
-b{font-weight:800}
+h1{font:900 clamp(32px,8vw,56px)/1.02 Unbounded,sans-serif;text-transform:uppercase;margin:16px 0 8px}
+h1 em{font-style:normal;color:var(--pink)}
+.lead{max-width:60ch;margin:0 0 18px}
 .hand{font:700 26px/1 Caveat,cursive;color:var(--pink)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:12px 0}
-.card{background:var(--card);border-radius:20px;padding:14px 16px;border:2px solid var(--ink)}
-.card.pink{background:#FFE3EC}.card.warn{background:#FFD9DE;border-color:#B0263F}
-.card ul{margin:6px 0 0;padding-left:20px}.card li{margin-bottom:5px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.chip{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:10px 16px;font:800 15px Manrope;cursor:pointer;min-height:44px;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.chip{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:9px 16px;font:800 15px Manrope;cursor:pointer;min-height:44px;color:var(--ink)}
 .chip.on{background:var(--pink);border-color:var(--pink);color:#fff}
-.out{background:#fff;border-radius:20px;border:2px solid var(--ink);padding:16px;margin-top:6px;min-height:84px}
-.out .tag{display:inline-block;font:800 12px Manrope;border-radius:999px;padding:4px 10px;margin-bottom:8px;color:#fff;background:var(--ink)}
-.tag.ok{background:#3D8B5A}.tag.feed{background:var(--pink)}.tag.bad{background:#B0263F}
-input[type=range]{width:100%;accent-color:var(--pink);height:44px}
-.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
-.calc div{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:10px;text-align:center}
-.calc strong{display:block;font:900 clamp(22px,6vw,32px)/1.1 Unbounded;white-space:nowrap}
-.calc span{font-size:13px;color:var(--muted)}
-label.num{display:flex;align-items:center;gap:10px;font-weight:800;flex-wrap:wrap}
-label.num input{font:800 18px Manrope;width:110px;padding:10px 12px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink)}
-.check{list-style:none;padding:0;margin:10px 0}
-.check li{margin-bottom:8px}
-.check label{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:12px 14px;cursor:pointer}
-.check input{width:22px;height:22px;accent-color:var(--pink);flex:none;margin-top:1px}
-.check input:checked+span{text-decoration:line-through;color:var(--muted)}
-table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;border:2px solid var(--ink);font-size:15px}
-td{padding:9px 12px;border-bottom:1px solid #F3C9D7;vertical-align:top}td:first-child{font-weight:800;white-space:nowrap;color:var(--pink)}
-.cta{display:inline-block;background:var(--pink);color:#fff;text-decoration:none;font:800 17px Manrope;padding:14px 22px;border-radius:999px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);margin:6px 0 10px}
-.small{font-size:13px;color:var(--muted)}
-nav.pager{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg2) 40%)}
-nav.pager button{min-width:120px;min-height:48px;border:3px solid var(--ink);border-radius:999px;font:800 16px Manrope;background:#fff;color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
-nav.pager button.next{background:var(--pink);color:#fff}
-nav.pager button:disabled{opacity:.35;box-shadow:none}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
-@media(max-width:600px){td:first-child{white-space:normal}}
-</style></head><body>
-<header><span class="brand">MAMAMOTIONS · ГАЙД</span><div class="dots" id="dots"></div></header>
-<main class="deck" id="deck">
-
-<section class="ch" data-board="cover">
-  <div class="board"><svg viewBox="0 0 400 260"></svg><button class="replay">↻ ещё раз</button></div>
-  <h2>Безглютеновая <em>закваска</em></h2>
-  <p>Как вывести с нуля, хранить и с ней печь. Листайте главы: на каждой доске я дорисовываю главное, а внизу есть калькулятор, план по дням и ответы на «а это нормально?».</p>
-  <p class="hand">Ольга Мовчан, @mamamotionsbread</p>
-</section>
-
-<section class="ch" data-board="diff">
-  <div class="board"><svg viewBox="0 0 400 260"></svg><button class="replay">↻ ещё раз</button></div>
-  <h2>Она <em>другая</em></h2>
-  <p>Правила те же: мука + вода + время. Но клейковины нет, и это меняет картинку.</p>
-  <div class="cards">
-    <div class="card"><h3>Чего не ждать</h3><ul><li>Не утроится: подъём в <b>1,5–2 раза</b> — отличный результат.</li><li>Не тянется нитями: структура как у густой пасты.</li><li>Часто расслаивается: жидкость сверху — норма.</li></ul></div>
-    <div class="card"><h3>Что важно</h3><ul><li>Консистенция важнее точной пропорции.</li><li>Пик быстрее, чем у пшеничной: часто через <b>3–6 часов</b> в тепле.</li><li>Выведение занимает <b>7–14 дней</b>.</li></ul></div>
-  </div>
-  <div class="card warn"><h3>Если хлеб для человека с целиакией</h3><ul><li>Только мука с маркировкой «без глютена»: обычная гречневая или рисовая может содержать следы пшеницы.</li><li>Пшеничную закваску «перевести» нельзя, только с нуля.</li><li>Отдельные банка, ложка, полотенце. Подпишите банку.</li><li>Овёс — только сертифицированный без глютена и после разговора с врачом.</li></ul></div>
-</section>
-
-<section class="ch" data-board="flour">
-  <div class="board"><svg viewBox="0 0 400 260"></svg><button class="replay">↻ ещё раз</button></div>
-  <h2>Какую <em>муку</em> брать</h2>
-  <p>Нужна <b>цельнозерновая</b> безглютеновая мука. Готовые смеси и чистые крахмалы для выведения не подходят. Нажмите на муку:</p>
-  <div class="chips" id="flourChips"></div>
-  <div class="out" id="flourOut"></div>
-  <div class="cards">
-    <div class="card pink"><h3>Вода</h3>Без хлора: фильтрованная, бутилированная или отстоянная сутки. Около 25–28 °C.</div>
-    <div class="card pink"><h3>Тепло</h3>Идеально <b>24–27 °C</b>. Ниже 20 °C всё замедляется в разы. Подойдёт духовка с включённой лампочкой и приоткрытой дверцей.</div>
-  </div>
-</section>
-
-<section class="ch" data-board="days">
-  <div class="board"><svg viewBox="0 0 400 260"></svg><button class="replay">↻ ещё раз</button></div>
-  <h2>План <em>по дням</em></h2>
-  <p>Ориентир — <b>густая сметана или паста</b>. Гуще — добавьте 5–10 г воды, жиже — 5–10 г муки. Двигайте ползунок:</p>
-  <input type="range" id="day" min="1" max="14" value="1" aria-label="День выведения">
-  <div class="out" id="dayOut"></div>
-</section>
-
-<section class="ch" data-board="calc">
-  <div class="board"><svg viewBox="0 0 400 260"></svg><button class="replay">↻ ещё раз</button></div>
-  <h2>Калькулятор <em>кормления</em></h2>
-  <label class="num">Оставляю закваски, г <input type="number" id="cg" min="5" max="500" step="5" value="30" inputmode="numeric"></label>
-  <div class="chips" id="ratioChips"></div>
-  <div class="calc"><div><strong id="r1">30 г</strong><span>закваска</span></div><div><strong id="r2">30 г</strong><span>мука</span></div><div><strong id="r3">30 г</strong><span>вода</span></div></div>
-  <p class="small" style="margin-top:10px" id="ratioNote"></p>
-  <p class="small">Воду считаю с запасом +10%: безглютеновая мука пьёт больше. Смотрите на консистенцию густой сметаны и поправьте на 5–10 г.</p>
-</section>
-
-<section class="ch" data-board="normal">
-  <div class="board"><svg viewBox="0 0 400 260"></svg><button class="replay">↻ ещё раз</button></div>
-  <h2>«А это <em>нормально?</em>»</h2>
-  <p>Выберите, что видите в банке:</p>
-  <div class="chips" id="symChips"></div>
-  <div class="out" id="symOut"><span class="small">Нажмите на симптом выше.</span></div>
-</section>
-
-<section class="ch" data-board="store">
-  <div class="board"><svg viewBox="0 0 400 260"></svg><button class="replay">↻ ещё раз</button></div>
-  <h2>Как <em>хранить</em></h2>
-  <div class="chips" id="storeChips"></div>
-  <div class="out" id="storeOut"></div>
-  <p class="small" style="margin-top:10px">Банку меняйте на чистую раз в 1–2 недели: засохшие стенки — лучшее место для плесени.</p>
-</section>
-
-<section class="ch" data-board="bake">
-  <div class="board"><svg viewBox="0 0 400 260"></svg><button class="replay">↻ ещё раз</button></div>
-  <h2>Печём: <em>чек-лист</em></h2>
-  <ul class="check" id="bakeList"></ul>
-  <h3>Что ещё приготовить на закваске</h3>
-  <p>Блины, оладьи, вафли, основа для пиццы, крекеры, лепёшки, маффины. Остатки в еду берите только у <b>зрелой</b> закваски, не в первые дни выведения.</p>
-</section>
-
-<section class="ch" data-board="end">
-  <div class="board"><svg viewBox="0 0 400 260"></svg><button class="replay">↻ ещё раз</button></div>
-  <h2>Шпар<em>галка</em></h2>
-  <table><tbody>
-    <tr><td>Мука</td><td>Цельнозерновая без глютена: бурый рис тонкого помола, гречка, сорго</td></tr>
-    <tr><td>Консистенция</td><td>Густая сметана или паста</td></tr>
-    <tr><td>Тепло</td><td>24–27 °C</td></tr>
-    <tr><td>Выведение</td><td>7–14 дней</td></tr>
-    <tr><td>Кормление</td><td>1 : 1 : 1 каждые 12 ч; перекисает быстро — 1 : 2 : 2</td></tr>
-    <tr><td>Готова</td><td>Растёт в 1,5–2 раза за 3–6 ч, 3 дня подряд</td></tr>
-    <tr><td>Выбросить</td><td>Плесень, розовые или оранжевые пятна, запах гнили</td></tr>
-  </tbody></table>
-  <h3>Хотите глубже?</h3>
-  <p>В моём бесплатном Telegram-канале есть курс по закваске и первому хлебу.</p>
-  <a class="cta" href="https://t.me/mamamotionsbread">Telegram · t.me/mamamotionsbread</a>
-  <p>Instagram: <b>@mamamotionsbread</b></p>
-  <p><a href="gajd-bezglyutenovaya-zakvaska.pdf" download>Скачать PDF-версию гайда</a></p>
-  <p class="small">Гайд о домашней выпечке, он не заменяет консультацию врача или диетолога. При целиакии и аллергиях ориентируйтесь на маркировку и рекомендации специалиста.</p>
-</section>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:#fff;border:3px solid var(--ink);border-radius:24px;box-shadow:6px 7px 0 var(--ink);overflow:hidden;color:inherit;text-decoration:none;transition:transform .15s}
+.card:hover,.card:focus-visible{transform:translate(-2px,-2px)}
+.card svg{display:block;width:100%;height:auto;background:#FFF6F9;border-bottom:3px solid var(--ink)}
+.card .b{padding:14px 16px 16px}
+.card h2{font:900 20px/1.1 Unbounded;text-transform:uppercase;margin:6px 0 6px}
+.card p{margin:0;font-size:15px;color:var(--muted)}
+.tag{display:inline-block;font:800 11px Manrope;border-radius:999px;padding:3px 9px;background:var(--ink);color:#fff;margin-right:4px}
+.tag.p{background:var(--pink)}
+.soon{opacity:.6;pointer-events:none}
+.foot{margin-top:28px;display:grid;gap:12px}
+.box{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:14px 16px}
+.cta{display:inline-block;background:var(--pink);color:#fff;text-decoration:none;font:800 16px Manrope;padding:12px 20px;border-radius:999px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);margin-top:8px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+</style></head><body><main>
+<span class="brand">MAMAMOTIONS · @mamamotionsbread</span>
+<h1>Мои рецепты <em>на закваске</em></h1>
+<p class="lead">Интерактивные гайды и рецепты: с калькуляторами, таймерами и подсказками. Выбирайте и пеките вместе со мной.</p>
+<p class="hand">Ольга Мовчан</p>
+<div class="chips" id="f"><button class="chip on" data-c="all">Все</button><button class="chip" data-c="zakvaska">Закваска</button><button class="chip" data-c="ostatki">На остатках закваски</button><button class="chip" data-c="bg">Без глютена</button></div>
+<div class="grid" id="g">
+ <a class="card" href="bezglyutenovaya/" data-c="zakvaska bg">
+  <svg viewBox="0 0 300 150"><g fill="none" stroke="#2A1A20" stroke-width="3" stroke-linejoin="round"><path d="M112,48 H188 Q198,48 198,58 V128 Q198,138 188,138 H112 Q102,138 102,128 V58 Q102,48 112,48Z" fill="#fff"/><rect x="114" y="30" width="72" height="18" rx="4"/></g><path d="M105,95 H195 V128 Q195,135 188,135 H112 Q105,135 105,128Z" fill="#FBDCE7"/><g fill="none" stroke="#E4447C" stroke-width="2.5"><circle cx="135" cy="112" r="6"/><circle cx="160" cy="104" r="4"/><circle cx="170" cy="120" r="5"/></g></svg>
+  <div class="b"><span class="tag p">гайд</span><span class="tag">без глютена</span><h2>Безглютеновая закваска</h2><p>План по дням, калькулятор кормления, «а это нормально?». Есть PDF.</p></div></a>
+ <a class="card" href="bliny/" data-c="ostatki">
+  <svg viewBox="0 0 300 150"><g fill="#FFE7B8" stroke="#2A1A20" stroke-width="3"><ellipse cx="150" cy="122" rx="95" ry="18"/><ellipse cx="150" cy="110" rx="95" ry="18"/><ellipse cx="150" cy="98" rx="95" ry="18"/><ellipse cx="150" cy="86" rx="95" ry="18"/></g><g fill="#FBDCE7" stroke="#E4447C" stroke-width="2.5"><circle cx="115" cy="84" r="5"/><circle cx="145" cy="88" r="4"/><circle cx="170" cy="80" r="6"/><circle cx="195" cy="88" r="4"/></g><g fill="none" stroke="#EE8FB0" stroke-width="3" stroke-linecap="round"><path d="M125,58 q10,-10 0,-20 q-10,-10 0,-20"/><path d="M150,58 q10,-10 0,-20 q-10,-10 0,-20"/><path d="M175,58 q10,-10 0,-20 q-10,-10 0,-20"/></g></svg>
+  <div class="b"><span class="tag p">рецепт</span><span class="tag">остатки закваски</span><h2>Блины на закваске</h2><p>Калькулятор по яйцам, 8 шагов, таймер, «что не так с блином».</p></div></a>
+</div>
+<div class="foot">
+ <div class="box"><b>Бесплатный курс «Мой первый хлеб»</b> — закваска с нуля и первый хлеб, в моём Telegram-канале.<br><a class="cta" href="https://t.me/mamamotionsbread">Открыть канал</a></div>
+ <div class="box small"><b>Совет:</b> добавьте эту страницу на экран телефона, и рецепты будут под рукой как приложение. iPhone: «Поделиться» → «На экран Домой». Android: меню ⋮ → «Добавить на главный экран».</div>
+</div>
 </main>
-<nav class="pager"><button id="prev">← Назад</button><button id="next" class="next">Дальше →</button></nav>
-
 <script>
-{
-const NS='http://www.w3.org/2000/svg',DARK='#2A1A20',PINK='#E4447C',LP='#F4A9C4',SKIN='#F6CFAE';
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,k)=>a+(b-a)*k,io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-const el=(tag,at={},par)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e};
-let uid=0;
-
-/* ---------- board engine: items drawn in order by the hand ---------- */
-function Board(svg){
-  const defs=el('defs',{},svg),layer=el('g',{},svg),hs=el('g',{},svg);
-  const pat=el('pattern',{id:'h'+(++uid),width:8,height:8,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},defs);
-  el('rect',{width:8,height:8,fill:'#FBDCE7'},pat);el('rect',{width:2.6,height:8,fill:'#F3A8C2'},pat);
-  const B={svg,defs,layer,items:[],hatch:`url(#${pat.id})`,raf:0};
-  // hand with pink sleeve and marker (from the reels), tip at origin
-  const hand=el('g',{},hs),hr=el('g',{transform:'rotate(38) translate(-62,-112)'},hand);
-  el('rect',{x:300,y:14,width:1500,height:150,fill:SKIN,stroke:DARK,'stroke-width':5},hr);
-  el('rect',{x:470,y:-6,width:1500,height:190,fill:LP,stroke:DARK,'stroke-width':5},hr);
-  el('rect',{x:440,y:-14,width:64,height:206,rx:8,fill:'#F9C6D8',stroke:DARK,'stroke-width':5},hr);
-  el('rect',{x:150,y:-4,width:210,height:176,rx:74,fill:SKIN,stroke:DARK,'stroke-width':5},hr);
-  const mk=el('g',{transform:'translate(62,112) rotate(-64)'},hr);
-  el('polygon',{points:'0,0 22,-9 22,9',fill:DARK},mk);el('rect',{x:22,y:-13,width:44,height:26,rx:3,fill:'#fff',stroke:DARK,'stroke-width':4},mk);
-  el('rect',{x:66,y:-17,width:150,height:34,rx:4,fill:'#F7B7CC',stroke:DARK,'stroke-width':4},mk);el('rect',{x:216,y:-19,width:66,height:38,rx:4,fill:PINK,stroke:DARK,'stroke-width':4},mk);
-  [[118,-30,0],[150,26,6],[170,82,10]].forEach(([x,y,a])=>el('rect',{x,y,width:96,height:60,rx:30,fill:SKIN,stroke:DARK,'stroke-width':5,transform:`rotate(${a},${x+48},${y+30})`},hr));
-  el('ellipse',{cx:128,cy:-4,rx:15,ry:10,fill:PINK},hr);
-  B.hand=hand;B.rest=[420,330];
-  B.place=(H,wig)=>hand.setAttribute('transform',`translate(${H[0]},${H[1]}) scale(.27) rotate(${wig})`);
-  B.place(B.rest,0);
-  return B}
-function W(B,x,y,size,color,text,anchor='start',d){
-  const cp=el('clipPath',{id:'c'+(++uid)},B.defs),r=el('rect',{x:0,y:y-size*1.05,width:0,height:size*1.6},cp);
-  const tx=el('text',{x,y,'font-family':'Caveat','font-weight':700,'font-size':size,fill:color,'text-anchor':anchor,'clip-path':`url(#${cp.id})`},B.layer);tx.textContent=text;
-  const it={tx,dur:d||Math.max(.45,text.length*.06),m(){it.w=tx.getComputedTextLength();it.x0=anchor==='middle'?x-it.w/2:anchor==='end'?x-it.w:x;r.setAttribute('x',it.x0-6)},
-    at(p){return [it.x0+it.w*p,y-size*.22+Math.sin(p*it.w/6)*size*.12]},
-    apply(p){r.setAttribute('width',p<=0?0:it.w*clamp(p)+(p>=1?30:6))}};B.items.push(it);return it}
-function D(B,ds,color=DARK,w=3,fill='none',d){
-  const shapes=ds.map(x=>el('path',{d:x,fill,stroke:color,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'},B.layer));
-  const it={shapes,dur:d||.7,m(){it.tot=0;shapes.forEach(s=>{s._L=s.getTotalLength();it.tot+=s._L})},
-    at(p){let acc=0;for(const s of shapes){const b=(acc+s._L)/it.tot;if(p<=b||s===shapes[shapes.length-1]){const q=s.getPointAtLength(s._L*clamp((p-acc/it.tot)/(b-acc/it.tot)));return [q.x,q.y]}acc+=s._L}},
-    apply(p){let acc=0;shapes.forEach(s=>{const a=acc/it.tot,b=(acc+s._L)/it.tot,lp=clamp((p-a)/(b-a));acc+=s._L;
-      if(p>=1){s.removeAttribute('stroke-dasharray')}else{s.setAttribute('stroke-dasharray',s._L+1);s.setAttribute('stroke-dashoffset',(s._L+1)*(1-lp))}
-      s.style.strokeOpacity=p<=0?0:'';s.style.fillOpacity=clamp((p-.8)/.2)})}};B.items.push(it);return it}
-function play(B,from=0){
-  cancelAnimationFrame(B.raf);const its=B.items.slice(from);its.forEach(i=>{i.m();i.apply(0)});
-  if(RM||!its.length){its.forEach(i=>i.apply(1));return}
-  const T=[];let t=.35;its.forEach(i=>{T.push(t);t+=i.dur+.22});const end=t,t0=performance.now(),start=B.cur||B.rest;
-  const step=now=>{const s=(now-t0)/1000;let H=B.rest,dr=false;
-    for(let k=0;k<its.length;k++){const a=T[k],b=a+its[k].dur;its[k].apply((s-a)/its[k].dur);
-      if(s<a&&k===0){H=[lerp(start[0],its[0].at(0)[0],io(clamp(s/a))),lerp(start[1],its[0].at(0)[1],io(clamp(s/a)))];break}
-      if(s>=a&&s<=b){H=its[k].at(clamp((s-a)/its[k].dur));dr=true;break}
-      const n=its[k+1];if(s>b&&n&&s<T[k+1]){const p=io((s-b)/(T[k+1]-b)),u=its[k].at(1),v=n.at(0);H=[lerp(u[0],v[0],p),lerp(u[1],v[1],p)];break}
-      if(s>b&&!n){const u=its[k].at(1),p=io(clamp((s-b)/.5));H=[lerp(u[0],B.rest[0],p),lerp(u[1],B.rest[1],p)]}}
-    B.cur=H;B.place(H,dr?Math.sin(s*19)*1.6:0);if(s<end+.6)B.raf=requestAnimationFrame(step)};
-  B.raf=requestAnimationFrame(step)}
-
-/* ---------- drawings ---------- */
-const jarD=(x,y,w,h)=>{const r=16,by=y+18;return [`M${x+r},${by} H${x+w-r} Q${x+w},${by} ${x+w},${by+r} V${y+h-r} Q${x+w},${y+h} ${x+w-r},${y+h} H${x+r} Q${x},${y+h} ${x},${y+h-r} V${by+r} Q${x},${by} ${x+r},${by}Z`,`M${x+w*.16},${y+16} V${y+4} Q${x+w*.16},${y} ${x+w*.2},${y} H${x+w*.8} Q${x+w*.84},${y} ${x+w*.84},${y+4} V${y+16}`]};
-function jarFill(B,x,y,w,h,L){const cp=el('clipPath',{id:'j'+(++uid)},B.defs);el('rect',{x:x+4,y:y+22,width:w-8,height:h-26,rx:12},cp);
-  const g=el('g',{'clip-path':`url(#${cp.id})`},B.layer),f=el('rect',{x,width:w,fill:B.hatch},g),top=el('path',{fill:'none',stroke:'#EE8FB0','stroke-width':2.5},g);
-  const o={L:0,set(v){o.L=v;const yy=y+h-4-(h-30)*v;f.setAttribute('y',yy);f.setAttribute('height',h);top.setAttribute('d',`M${x} ${yy} q${w/4} -5 ${w/2} 0 t${w/2} 0`)},go(v){const a=o.L,t0=performance.now();const s=n=>{const p=io(clamp((n-t0)/700));o.set(lerp(a,v,p));if(p<1)requestAnimationFrame(s)};RM?o.set(v):requestAnimationFrame(s)}};o.set(L);return o}
-const bub=(cx,cy,r)=>`M${cx-r},${cy} a${r},${r} 0 1,0 ${2*r},0 a${r},${r} 0 1,0 ${-2*r},0`;
-const arrowUp=(x,y,h)=>[`M${x},${y} V${y-h}`,`M${x-9},${y-h+11} L${x},${y-h} L${x+9},${y-h+11}`];
-
-const boards={},hooks={};
-const build={
-  cover(B){W(B,200,58,40,PINK,'безглютеновая','middle');W(B,200,104,48,DARK,'закваска','middle');
-    const f=jarFill(B,150,122,100,120,0);D(B,jarD(150,122,100,120),DARK,3,'none',.9);D(B,[bub(178,200,6),bub(214,186,4),bub(200,222,8)],PINK,2.5,'none',.4);
-    hooks.cover=()=>{f.set(0);setTimeout(()=>f.go(.62),1600)}},
-  diff(B){const a=jarFill(B,50,110,90,120,.25),b=jarFill(B,250,110,90,120,.25);
-    D(B,jarD(50,110,90,120),DARK,3,'none',.7);W(B,95,252,22,DARK,'пшеничная','middle');D(B,arrowUp(158,220,90),PINK,3,'none',.35);W(B,168,140,34,PINK,'×3');
-    D(B,jarD(250,110,90,120),DARK,3,'none',.7);W(B,295,252,22,DARK,'без глютена','middle');D(B,arrowUp(358,220,55),PINK,3,'none',.3);W(B,300,80,30,PINK,'×1,5–2','middle');
-    W(B,200,40,30,DARK,'и это нормально!','middle');
-    hooks.diff=()=>{a.set(.25);b.set(.25);setTimeout(()=>{a.go(.92);b.go(.5)},2200)}},
-  flour(B){D(B,['M130,90 L140,58 H260 L270,90 V220 Q270,232 258,232 H142 Q130,232 130,220Z','M130,90 H270','M168,130 Q200,112 232,130'],DARK,3,'#FFF6F0',1);
-    W(B,200,180,34,DARK,'МУКА','middle',.5);W(B,200,36,26,PINK,'цельнозерновая','middle');W(B,330,120,22,DARK,'без','middle');W(B,330,145,22,DARK,'глютена','middle');D(B,['M300,155 Q330,166 360,152'],PINK,3)},
-  days(B){const f=jarFill(B,60,80,110,150,.2);D(B,jarD(60,80,110,150),DARK,3,'none',.8);D(B,['M60,150 H48'],PINK,3,'none',.2);
-    const lbl=W(B,205,110,46,PINK,'день 1');const sub=W(B,205,160,21,DARK,'50 г муки + вода');hooks.daysJar=f;hooks.daysLbl=[lbl,sub]},
-  calc(B){D(B,jarD(30,100,80,120),DARK,3,'none',.6);W(B,128,92,22,DARK,'закваска : мука : вода');
-    hooks.calcRes=W(B,128,165,52,PINK,'1 : 1 : 1');hooks.calcG=W(B,128,215,24,DARK,'30 + 30 + 33 г')},
-  normal(B){W(B,200,160,140,PINK,'?','middle',.5);hooks.normQ=B.items.length},
-  store(B){D(B,['M140,40 H260 Q272,40 272,52 V228 Q272,240 260,240 H140 Q128,240 128,228 V52 Q128,40 140,40Z','M128,110 H272','M150,70 V92','M150,132 V170'],DARK,3,'none',1);
-    D(B,jarD(185,150,60,70),DARK,2.5,'none',.4);W(B,320,90,40,PINK,'+4 °C','middle');W(B,70,140,24,DARK,'кормим','middle');W(B,70,166,24,DARK,'раз в','middle');W(B,70,192,24,DARK,'неделю','middle')},
-  bake(B){D(B,['M90,190 Q90,110 200,105 Q310,110 310,190 Z','M70,190 H330','M140,150 Q170,128 200,148','M200,140 Q232,120 262,142'],DARK,3,'#FFF1E2',1.1);
-    W(B,200,60,34,PINK,'псиллиум','middle');W(B,200,236,26,DARK,'режем только остывшим','middle')},
-  end(B){W(B,200,100,38,PINK,'пеките','middle');W(B,200,150,38,DARK,'с удовольствием!','middle');
-    D(B,['M200,232 C170,205 150,190 160,174 C168,160 190,162 200,178 C210,162 232,160 240,174 C250,190 230,205 200,232Z'],PINK,3,'#FFD3E1',.8)}
-};
-const chs=[...document.querySelectorAll('.ch')];
-chs.forEach(ch=>{const svg=ch.querySelector('svg'),B=Board(svg),k=ch.dataset.board;build[k](B);boards[k]=B;
-  ch.querySelector('.replay').addEventListener('click',()=>{hooks[k]&&hooks[k]();play(B,0)})});
-
-/* ---------- navigation ---------- */
-const deck=document.getElementById('deck'),dots=document.getElementById('dots'),prev=document.getElementById('prev'),next=document.getElementById('next');
-dots.innerHTML=chs.map((_,i)=>`<button aria-label="Глава ${i+1}"></button>`).join('');
-const go=i=>chs[clamp(i,0,chs.length-1)].scrollIntoView({behavior:RM?'auto':'smooth',inline:'start',block:'nearest'});
-let curI=-1;
-const seen=new Set();
-const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){const i=chs.indexOf(e.target);curI=i;
-  [...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));prev.disabled=i===0;next.textContent=i===chs.length-1?'В начало ↺':'Дальше →';
-  const k=e.target.dataset.board;if(!seen.has(k)){seen.add(k);hooks[k]&&hooks[k]();play(boards[k],0)}}}),{root:deck,threshold:[.6]});
-chs.forEach(c=>io2.observe(c));
-[...dots.children].forEach((d,i)=>d.addEventListener('click',()=>go(i)));
-prev.addEventListener('click',()=>go(curI-1));next.addEventListener('click',()=>go(curI===chs.length-1?0:curI+1));
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(curI+1);if(e.key==='ArrowLeft')go(curI-1)});
-
-/* ---------- re-write a handwritten item ---------- */
-function rewrite(B,it,text){it.tx.textContent=text;const i=B.items.indexOf(it);it.m();cancelAnimationFrame(B.raf);
-  const sub=B.items.slice(i,i+1);sub.forEach(x=>x.apply(0));const tmp={...B,items:sub};tmp.cur=B.cur;play(tmp,0);B.raf=tmp.raf}
-function rewriteMany(B,its,texts){its.forEach((it,j)=>{it.tx.textContent=texts[j];it.m();it.apply(0)});const tmp={...B,items:its};tmp.cur=B.cur;play(tmp,0);B.raf=tmp.raf}
-
-/* ---------- flour ---------- */
-const FL=[['Бурый рис','Нейтральный вкус, самая универсальная. Берите <b>тонкого помола</b>: крупка плохо впитывает воду, закваска выходит жидкой и слабой.'],
- ['Гречневая','Бродит быстро и активно, ореховый вкус. Светлая, из зелёной гречки, мягче.'],
- ['Сорго','Слегка сладкая и стабильная, хороша в паре с рисовой.'],
- ['Пшено, тефф, киноа','Работают, но с ярким вкусом. Лучше как добавка к рису или гречке.'],
- ['Мой совет','Для первой закваски: бурый рис тонкого помола или <b>рис + гречка 50/50</b>.']];
-const fc=document.getElementById('flourChips'),fo=document.getElementById('flourOut');
-fc.innerHTML=FL.map((f,i)=>`<button class="chip" data-i="${i}">${f[0]}</button>`).join('');
-const pickFlour=i=>{[...fc.children].forEach((c,j)=>c.classList.toggle('on',j===i));fo.innerHTML=`<b>${FL[i][0]}.</b> ${FL[i][1]}`};
-fc.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)pickFlour(+b.dataset.i)});pickFlour(4);
-
-/* ---------- days ---------- */
-const DAYS={1:['50 г муки + 50–60 г воды. Размешать, отметить уровень, накрыть.','Ничего. Это нормально.',.22,'50 г муки + вода'],
- 2:['Ничего не убираем. + 25 г муки + 25–30 г воды, мешаем.','Первые редкие пузыри, кисловатый или «сырный» запах.',.32,'+ 25 г муки'],
- 3:['Раз в сутки: оставляем 50 г закваски, остальное убираем. + 50 г муки + 50–60 г воды.','Может быть резкий всплеск активности.',.62,'оставить 50 г'],
- 4:['То же кормление, раз в сутки.','Затишье на 1–2 дня. <b>Не выбрасывайте</b>: это смена бактерий, так и должно быть.',.3,'затишье — норма'],
- 5:['Кормим раз в сутки: 50 г закваски + 50 г муки + 50–60 г воды.','Пузыри возвращаются, запах мягче.',.45,'раз в сутки'],
- 6:['То же. Как только закваска растёт и опадает, переходим на кормление каждые 12 часов.','Пузыри по всей массе, запах йогурта или кефира.',.52,'растёт и опадает'],
- 7:['Кормим каждые 12 часов, 1 : 1 : 1.','Растёт всё увереннее.',.58,'каждые 12 ч']};
-for(let d=8;d<=14;d++)DAYS[d]=['Кормим каждые 12 часов, 1 : 1 : 1 (например, 30 + 30 + 30–35 г).',d<10?'Подъём в 1,5–2 раза через 3–6 часов. Считаем дни подряд.':'Если 3 дня подряд растёт в 1,5–2 раза за 3–6 ч, пузыри по всей толщине и приятно-кислый запах — <b>готова!</b>',d<10?.68:.82,d<10?'1 : 1 : 1':'готова!'];
-const dr=document.getElementById('day'),dout=document.getElementById('dayOut');
-const showDay=(d,anim)=>{const x=DAYS[d];dout.innerHTML=`<span class="tag ${d>=10?'ok':'feed'}">День ${d}</span><p><b>Делаем:</b> ${x[0]}</p><p style="margin:0"><b>Ждём:</b> ${x[1]}</p>`+(d<=7?'<p class="small" style="margin:8px 0 0">Убранное первую неделю выбрасываем: закваска ещё незрелая.</p>':'');
-  if(anim){hooks.daysJar.go(x[2]);rewriteMany(boards.days,hooks.daysLbl,['день '+d,x[3]])}};
-dr.addEventListener('input',()=>showDay(+dr.value,true));showDay(1,false);
-
-/* ---------- calculator ---------- */
-const RT=[[1,'1 : 1 : 1','Обычное кормление каждые 12 часов.'],[2,'1 : 2 : 2','Если пик проходит слишком быстро или пахнет ацетоном.'],[3,'1 : 3 : 3','Очень сильная закваска в жару или кормление на ночь.']];
-const rc=document.getElementById('ratioChips'),cg=document.getElementById('cg');let rI=0;
-rc.innerHTML=RT.map((r,i)=>`<button class="chip" data-i="${i}">${r[1]}</button>`).join('');
-const calc=anim=>{const s=clamp(Math.round(+cg.value||0),0,2000),k=RT[rI][0],fl=s*k,wa=Math.round(fl*1.1);
-  [...rc.children].forEach((c,j)=>c.classList.toggle('on',j===rI));
-  document.getElementById('r1').textContent=s+' г';document.getElementById('r2').textContent=fl+' г';document.getElementById('r3').textContent=wa+' г';
-  document.getElementById('ratioNote').textContent=RT[rI][2]+' Итого в банке ≈ '+(s+fl+wa)+' г.';
-  if(anim)rewriteMany(boards.calc,[hooks.calcRes,hooks.calcG],[RT[rI][1],`${s} + ${fl} + ${wa} г`])};
-rc.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){rI=+b.dataset.i;calc(true)}});
-let ct;cg.addEventListener('input',()=>{calc(false);clearTimeout(ct);ct=setTimeout(()=>calc(true),500)});
-try{const v=localStorage.getItem('gfz-calc');if(v){const o=JSON.parse(v);cg.value=o.s;rI=o.r||0}}catch(e){}
-cg.addEventListener('change',()=>{try{localStorage.setItem('gfz-calc',JSON.stringify({s:+cg.value,r:rI}))}catch(e){}});
-calc(false);
-
-/* ---------- is it normal ---------- */
-const SY=[['Жидкость сверху','ok','Норма','Закваска голодна или расслоилась. Слейте или вмешайте и покормите. Повторяется — кормите чаще или сделайте гуще.'],
- ['Пахнет ацетоном','feed','Покормить','Закваска голодная. Кормите чаще и в пропорции 1 : 2 : 2.'],
- ['Не поднимается','feed','Поправить','Холодно, слишком жидко или крупный помол. Место 24–27 °C, консистенция гуще, немного гречневой муки.'],
- ['Взрыв, потом тишина','ok','Норма','Обычное дело на 3–5 день. Продолжайте кормить по плану.'],
- ['Пик за 2 часа','feed','Растянуть','Сильная закваска в тепле. Кормите 1 : 2 : 2 или 1 : 3 : 3.'],
- ['Тёмная корочка','ok','Мелочь','Подсохла поверхность. Снимите её и накрывайте банку плотнее.'],
- ['Пушистая плесень','bad','Выбросить','Любой цвет: белая, зелёная, серая, чёрная. Не снимайте ложкой: выбросьте всё, банку вымойте и обдайте кипятком, начните заново.'],
- ['Розовые или оранжевые пятна','bad','Выбросить','Это опасные бактерии. Выбросьте всё целиком и начните заново в чистой банке.']];
-const sc=document.getElementById('symChips'),so=document.getElementById('symOut');
-sc.innerHTML=SY.map((s,i)=>`<button class="chip" data-i="${i}">${s[0]}</button>`).join('');
-sc.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const i=+b.dataset.i,s=SY[i];
-  [...sc.children].forEach((c,j)=>c.classList.toggle('on',j===i));so.innerHTML=`<span class="tag ${s[1]}">${s[2]}</span><p style="margin:0">${s[3]}</p>`;
-  const B=boards.normal;cancelAnimationFrame(B.raf);B.layer.innerHTML='';B.items=[];
-  if(s[1]==='bad'){D(B,['M130,70 L270,210','M270,70 L130,210'],'#B0263F',9,'none',.6);W(B,200,250,30,'#B0263F','выбросить','middle')}
-  else if(s[1]==='ok'){D(B,['M120,140 L180,200 L290,70'],'#3D8B5A',9,'none',.6);W(B,200,250,30,'#3D8B5A',s[2].toLowerCase(),'middle')}
-  else{const j=jarFill(B,150,80,100,130,.2);D(B,jarD(150,80,100,130),DARK,3,'none',.5);W(B,320,120,30,PINK,'+ еда','middle');setTimeout(()=>j.go(.7),900);W(B,200,250,30,PINK,s[2].toLowerCase(),'middle')}
-  play(B,0)});
-
-/* ---------- storage ---------- */
-const ST=[['Пеку часто','Храните при комнатной температуре и кормите каждые <b>12–24 часа</b>. В тепле чаще, в прохладе реже.'],
- ['Пеку раз в неделю','1. Покормите. 2. Подержите 1–2 часа в тепле. 3. Уберите в холодильник (около +4 °C). 4. Раз в неделю доставайте, кормите и убирайте снова.<br><br><b>Перед выпечкой:</b> достаньте накануне и сделайте <b>2–3 кормления</b> в тепле до стабильного пика.'],
- ['Долгий перерыв','Сушёная закваска: тонко намажьте активную закваску на пергамент, сушите 1–3 дня при комнатной температуре, разломайте в крошку, храните в сухой закрытой банке.<br><br><b>Оживить:</b> 10 г крошки + 20 г тёплой воды на 30 минут, затем + 20 г муки. Дальше кормите как обычно 2–4 дня.']];
-const stc=document.getElementById('storeChips'),sto=document.getElementById('storeOut');
-stc.innerHTML=ST.map((s,i)=>`<button class="chip" data-i="${i}">${s[0]}</button>`).join('');
-const pickSt=i=>{[...stc.children].forEach((c,j)=>c.classList.toggle('on',j===i));sto.innerHTML=ST[i][1]};
-stc.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)pickSt(+b.dataset.i)});pickSt(1);
-
-/* ---------- bake checklist ---------- */
-const BK=['Закваска на пике: прошло 3–6 часов после кормления, выросла в 1,5–2 раза',
- 'Слабая активность? В день выпечки два кормления с небольшим промежутком',
- 'В тесте есть «заменитель клейковины» — псиллиум, в той форме, что в рецепте (шелуха или порошок)',
- 'Мука для хлеба: цельнозерновая + немного крахмала для лёгкости, первые разы без замен',
- 'Тесто перемешиваем, а не вымешиваем; формуем влажными руками, расстаиваем в форме или корзине',
- 'Выпекаем дольше пшеничного',
- 'Режем только после полного остывания, минимум 2–3 часа'];
-let done={};try{done=JSON.parse(localStorage.getItem('gfz-bake')||'{}')}catch(e){}
-const bl=document.getElementById('bakeList');
-bl.innerHTML=BK.map((t,i)=>`<li><label><input type="checkbox" data-i="${i}" ${done[i]?'checked':''}><span>${t}</span></label></li>`).join('');
-bl.addEventListener('change',e=>{done[e.target.dataset.i]=e.target.checked;try{localStorage.setItem('gfz-bake',JSON.stringify(done))}catch(_){}});
-
-document.fonts&&document.fonts.ready.then(()=>{/* re-measure handwritten text once fonts load */Object.values(boards).forEach(B=>B.items.forEach(i=>i.tx&&i.m()))});
-}
+const f=document.getElementById('f'),cards=[...document.querySelectorAll('#g .card')];
+f.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;[...f.children].forEach(x=>x.classList.toggle('on',x===b));const c=b.dataset.c;
+ cards.forEach(k=>k.style.display=c==='all'||k.dataset.c.split(' ').includes(c)?'':'none')});
 </script>
 </body></html>
